@@ -1,0 +1,147 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="states" name="UML состояний">
+    <mxGraphModel dx="2480" dy="535" grid="1" gridSize="10" page="1" pageWidth="2480" pageHeight="535">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="initial" value="" style="ellipse;fillColor=#1d262e;strokeColor=#1d262e;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="55" y="255" width="26" height="26" />
+        </mxCell>
+        <mxCell id="draft" value="Черновик&lt;br&gt;draft" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f6f7f9;strokeColor=#55616b;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="115" y="230" width="190" height="75" />
+        </mxCell>
+        <mxCell id="supervisor_review" value="У руководителя&lt;br&gt;supervisor_review" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f6f7f9;strokeColor=#55616b;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="410" y="230" width="230" height="75" />
+        </mxCell>
+        <mxCell id="supervisor_checked" value="Решение руководителя&lt;br&gt;supervisor_checked" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f6f7f9;strokeColor=#55616b;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="760" y="230" width="245" height="75" />
+        </mxCell>
+        <mxCell id="revision" value="На доработке&lt;br&gt;revision" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f6f7f9;strokeColor=#55616b;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="410" y="60" width="230" height="75" />
+        </mxCell>
+        <mxCell id="expired" value="Срок истёк&lt;br&gt;expired" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f6f7f9;strokeColor=#55616b;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="115" y="60" width="190" height="75" />
+        </mxCell>
+        <mxCell id="f_expired" value="" style="shape=doubleEllipse;fillColor=#1d262e;strokeColor=#1d262e;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="45" y="83" width="30" height="30" />
+        </mxCell>
+        <mxCell id="checks" value="Параллельные проверки&lt;br&gt;checks" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f6f7f9;strokeColor=#55616b;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1130" y="230" width="250" height="75" />
+        </mxCell>
+        <mxCell id="checks_done" value="Проверки завершены&lt;br&gt;checks_done" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f6f7f9;strokeColor=#55616b;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1655" y="230" width="245" height="75" />
+        </mxCell>
+        <mxCell id="admitted" value="Допущена к защите&lt;br&gt;admitted" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f6f7f9;strokeColor=#55616b;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2090" y="95" width="250" height="75" />
+        </mxCell>
+        <mxCell id="rejected" value="В допуске отказано&lt;br&gt;rejected" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f6f7f9;strokeColor=#55616b;fontSize=18;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2090" y="410" width="250" height="75" />
+        </mxCell>
+        <mxCell id="f_admitted" value="" style="shape=doubleEllipse;fillColor=#1d262e;strokeColor=#1d262e;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2400" y="117" width="30" height="30" />
+        </mxCell>
+        <mxCell id="f_rejected" value="" style="shape=doubleEllipse;fillColor=#1d262e;strokeColor=#1d262e;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="2400" y="432" width="30" height="30" />
+        </mxCell>
+        <mxCell id="e0" value="create" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#344454;labelBackgroundColor=#ffffff;fontSize=14;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5066666666666667;" edge="1" parent="1" source="initial" target="draft">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" value="submit" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#344454;labelBackgroundColor=#ffffff;fontSize=14;exitX=1.0;exitY=0.49333333333333335;entryX=0.0;entryY=0.49333333333333335;" edge="1" parent="1" source="draft" target="supervisor_review">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="record_supervisor&lt;br&gt;[решение задано]" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#344454;labelBackgroundColor=#ffffff;fontSize=14;exitX=1.0;exitY=0.49333333333333335;entryX=0.0;entryY=0.49333333333333335;" edge="1" parent="1" source="supervisor_review" target="supervisor_checked">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="return_for_revision [решение = false]" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#344454;labelBackgroundColor=#ffffff;fontSize=14;exitX=0.5020408163265306;exitY=0.0;entryX=1.0;entryY=0.5066666666666667;" edge="1" parent="1" source="supervisor_checked" target="revision">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="883" y="98" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="submit" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#344454;labelBackgroundColor=#ffffff;fontSize=14;exitX=0.5;exitY=1.0;entryX=0.5;entryY=0.0;" edge="1" parent="1" source="revision" target="supervisor_review">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="expire [таймер 7 суток]" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#344454;labelBackgroundColor=#ffffff;fontSize=14;exitX=0.0;exitY=0.5066666666666667;entryX=1.0;entryY=0.5066666666666667;" edge="1" parent="1" source="revision" target="expired">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#344454;labelBackgroundColor=#ffffff;fontSize=14;exitX=0.0;exitY=0.5066666666666667;entryX=1.0;entryY=0.5;" edge="1" parent="1" source="expired" target="f_expired">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="start_checks&lt;br&gt;[решение = true]" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#344454;labelBackgroundColor=#ffffff;fontSize=14;exitX=1.0;exitY=0.49333333333333335;entryX=0.0;entryY=0.49333333333333335;" edge="1" parent="1" source="supervisor_checked" target="checks">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="record_norm [norm = null, review = null]" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#344454;labelBackgroundColor=#ffffff;fontSize=14;exitX=0.16;exitY=0.0;entryX=0.78;entryY=0.0;" edge="1" parent="1" source="checks" target="checks">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1170" y="145" />
+              <mxPoint x="1325" y="145" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="record_review [review = null, norm = null]" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#344454;labelBackgroundColor=#ffffff;fontSize=14;exitX=0.16;exitY=1.0;entryX=0.78;entryY=1.0;" edge="1" parent="1" source="checks" target="checks">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1170" y="392" />
+              <mxPoint x="1325" y="392" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="record_norm [norm = null, review ≠ null]" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#344454;labelBackgroundColor=#ffffff;fontSize=14;exitX=1.0;exitY=0.24;entryX=0.0;entryY=0.24;" edge="1" parent="1" source="checks" target="checks_done">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="record_review [review = null, norm ≠ null]" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#344454;labelBackgroundColor=#ffffff;fontSize=14;exitX=1.0;exitY=0.8;entryX=0.0;entryY=0.8;" edge="1" parent="1" source="checks" target="checks_done">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="admit [norm = true и review = true]" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#344454;labelBackgroundColor=#ffffff;fontSize=14;exitX=1.0;exitY=0.24;entryX=0.0;entryY=0.49333333333333335;" edge="1" parent="1" source="checks_done" target="admitted">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1990" y="248" />
+              <mxPoint x="1990" y="132" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="reject [norm = false или review = false]" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#344454;labelBackgroundColor=#ffffff;fontSize=14;exitX=1.0;exitY=0.7733333333333333;entryX=0.0;entryY=0.49333333333333335;" edge="1" parent="1" source="checks_done" target="rejected">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1990" y="288" />
+              <mxPoint x="1990" y="447" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#344454;labelBackgroundColor=#ffffff;fontSize=14;exitX=1.0;exitY=0.49333333333333335;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="admitted" target="f_admitted">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#344454;labelBackgroundColor=#ffffff;fontSize=14;exitX=1.0;exitY=0.49333333333333335;entryX=0.0;entryY=0.5;" edge="1" parent="1" source="rejected" target="f_rejected">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend" value="norm = norm_passed; review = review_positive; решение = supervisor_approved. Для record_* передаётся булев результат." style="text;html=1;align=center;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="400" y="490" width="1680" height="30" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

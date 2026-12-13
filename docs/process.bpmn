@@ -1,0 +1,400 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_VKR" targetNamespace="https://example.org/vkr">
+  <bpmn:collaboration id="Collaboration">
+    <bpmn:participant id="university" name="Университет" processRef="Process_VKR" />
+    <bpmn:participant id="reviewer" name="Рецензент" />
+    <bpmn:messageFlow id="M0" sourceRef="send" targetRef="reviewer" name="ВКР" />
+    <bpmn:messageFlow id="M1" sourceRef="reviewer" targetRef="receive" name="Рецензия" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_VKR" isExecutable="false">
+    <bpmn:laneSet id="LaneSet">
+      <bpmn:lane id="student" name="Студент">
+        <bpmn:flowNodeRef>start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>create</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>submit</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>revision</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>timer</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="supervisor" name="Руководитель">
+        <bpmn:flowNodeRef>merge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>supervisor</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>g1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="norm" name="Нормоконтролёр">
+        <bpmn:flowNodeRef>norm</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="system" name="Система">
+        <bpmn:flowNodeRef>return</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>expire</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end_expire</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>checks</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>split</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>send</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>receive</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>join</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>g2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>admit</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>reject</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end_ok</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end_no</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="start" name="Начало">
+      <bpmn:outgoing>F0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="create" name="Зарегистрировать ВКР">
+      <bpmn:incoming>F0</bpmn:incoming>
+      <bpmn:outgoing>F1</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="submit" name="Отправить ВКР руководителю">
+      <bpmn:incoming>F1</bpmn:incoming>
+      <bpmn:outgoing>F2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="revision" name="Доработать и повторно отправить ВКР">
+      <bpmn:incoming>F7</bpmn:incoming>
+      <bpmn:outgoing>F3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:boundaryEvent id="timer" name="7 суток" attachedToRef="revision" cancelActivity="true">
+      <bpmn:outgoing>F8</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerDef">
+        <bpmn:timeDuration>P7D</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+    <bpmn:exclusiveGateway id="merge" name="">
+      <bpmn:incoming>F2</bpmn:incoming>
+      <bpmn:incoming>F3</bpmn:incoming>
+      <bpmn:outgoing>F4</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="supervisor" name="Зафиксировать решение руководителя">
+      <bpmn:incoming>F4</bpmn:incoming>
+      <bpmn:outgoing>F5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="g1" name="ВКР согласована?">
+      <bpmn:incoming>F5</bpmn:incoming>
+      <bpmn:outgoing>F6</bpmn:outgoing>
+      <bpmn:outgoing>F10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="return" name="Вернуть ВКР на доработку">
+      <bpmn:incoming>F6</bpmn:incoming>
+      <bpmn:outgoing>F7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="expire" name="Закрыть ВКР по сроку">
+      <bpmn:incoming>F8</bpmn:incoming>
+      <bpmn:outgoing>F9</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="end_expire" name="Срок истёк">
+      <bpmn:incoming>F9</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="checks" name="Запустить проверки">
+      <bpmn:incoming>F10</bpmn:incoming>
+      <bpmn:outgoing>F11</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:parallelGateway id="split" name="">
+      <bpmn:incoming>F11</bpmn:incoming>
+      <bpmn:outgoing>F12</bpmn:outgoing>
+      <bpmn:outgoing>F13</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:userTask id="norm" name="Зафиксировать результат нормоконтроля">
+      <bpmn:incoming>F12</bpmn:incoming>
+      <bpmn:outgoing>F16</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="send" name="Передать ВКР рецензенту">
+      <bpmn:incoming>F13</bpmn:incoming>
+      <bpmn:outgoing>F14</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:receiveTask id="receive" name="Принять результат рецензирования">
+      <bpmn:incoming>F14</bpmn:incoming>
+      <bpmn:outgoing>F15</bpmn:outgoing>
+    </bpmn:receiveTask>
+    <bpmn:parallelGateway id="join" name="">
+      <bpmn:incoming>F15</bpmn:incoming>
+      <bpmn:incoming>F16</bpmn:incoming>
+      <bpmn:outgoing>F17</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:exclusiveGateway id="g2" name="Обе проверки положительные?">
+      <bpmn:incoming>F17</bpmn:incoming>
+      <bpmn:outgoing>F18</bpmn:outgoing>
+      <bpmn:outgoing>F19</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="admit" name="Допустить ВКР к защите">
+      <bpmn:incoming>F18</bpmn:incoming>
+      <bpmn:outgoing>F20</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="reject" name="Отказать в допуске к защите">
+      <bpmn:incoming>F19</bpmn:incoming>
+      <bpmn:outgoing>F21</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="end_ok" name="ВКР допущена">
+      <bpmn:incoming>F20</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="end_no" name="В допуске отказано">
+      <bpmn:incoming>F21</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="F0" sourceRef="start" targetRef="create" />
+    <bpmn:sequenceFlow id="F1" sourceRef="create" targetRef="submit" />
+    <bpmn:sequenceFlow id="F2" sourceRef="submit" targetRef="merge" />
+    <bpmn:sequenceFlow id="F3" sourceRef="revision" targetRef="merge" />
+    <bpmn:sequenceFlow id="F4" sourceRef="merge" targetRef="supervisor" />
+    <bpmn:sequenceFlow id="F5" sourceRef="supervisor" targetRef="g1" />
+    <bpmn:sequenceFlow id="F6" sourceRef="g1" targetRef="return" name="Нет">
+      <bpmn:conditionExpression>supervisor_approved == false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F7" sourceRef="return" targetRef="revision" />
+    <bpmn:sequenceFlow id="F8" sourceRef="timer" targetRef="expire" />
+    <bpmn:sequenceFlow id="F9" sourceRef="expire" targetRef="end_expire" />
+    <bpmn:sequenceFlow id="F10" sourceRef="g1" targetRef="checks" name="Да">
+      <bpmn:conditionExpression>supervisor_approved == true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F11" sourceRef="checks" targetRef="split" />
+    <bpmn:sequenceFlow id="F12" sourceRef="split" targetRef="norm" />
+    <bpmn:sequenceFlow id="F13" sourceRef="split" targetRef="send" />
+    <bpmn:sequenceFlow id="F14" sourceRef="send" targetRef="receive" />
+    <bpmn:sequenceFlow id="F15" sourceRef="receive" targetRef="join" />
+    <bpmn:sequenceFlow id="F16" sourceRef="norm" targetRef="join" />
+    <bpmn:sequenceFlow id="F17" sourceRef="join" targetRef="g2" />
+    <bpmn:sequenceFlow id="F18" sourceRef="g2" targetRef="admit" name="Да">
+      <bpmn:conditionExpression>norm_passed == true and review_positive == true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F19" sourceRef="g2" targetRef="reject" name="Нет">
+      <bpmn:conditionExpression>norm_passed == false or review_positive == false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="F20" sourceRef="admit" targetRef="end_ok" />
+    <bpmn:sequenceFlow id="F21" sourceRef="reject" targetRef="end_no" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collaboration">
+      <bpmndi:BPMNShape id="DI_reviewer" bpmnElement="reviewer" isHorizontal="true">
+        <dc:Bounds x="30" y="30" width="2460" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_university" bpmnElement="university" isHorizontal="true">
+        <dc:Bounds x="30" y="150" width="2460" height="800" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_student" bpmnElement="student" isHorizontal="true">
+        <dc:Bounds x="62" y="150" width="2428" height="225" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_supervisor" bpmnElement="supervisor" isHorizontal="true">
+        <dc:Bounds x="62" y="375" width="2428" height="145" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_norm" bpmnElement="norm" isHorizontal="true">
+        <dc:Bounds x="62" y="520" width="2428" height="145" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_system" bpmnElement="system" isHorizontal="true">
+        <dc:Bounds x="62" y="665" width="2428" height="285" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_start" bpmnElement="start">
+        <dc:Bounds x="105" y="202" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="33.0" y="245" width="180" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_create" bpmnElement="create">
+        <dc:Bounds x="165" y="186" width="168" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_submit" bpmnElement="submit">
+        <dc:Bounds x="365" y="186" width="168" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_revision" bpmnElement="revision">
+        <dc:Bounds x="335" y="282" width="200" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_timer" bpmnElement="timer">
+        <dc:Bounds x="350" y="332" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="278.0" y="375" width="180" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_merge" bpmnElement="merge">
+        <dc:Bounds x="590" y="416" width="46" height="46" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_supervisor" bpmnElement="supervisor">
+        <dc:Bounds x="670" y="405" width="215" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g1" bpmnElement="g1">
+        <dc:Bounds x="935" y="416" width="46" height="46" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="868.0" y="364" width="180" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_return" bpmnElement="return">
+        <dc:Bounds x="690" y="700" width="190" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_expire" bpmnElement="expire">
+        <dc:Bounds x="165" y="845" width="185" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_end_expire" bpmnElement="end_expire">
+        <dc:Bounds x="410" y="861" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="338.0" y="904" width="180" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_checks" bpmnElement="checks">
+        <dc:Bounds x="1075" y="700" width="165" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_split" bpmnElement="split">
+        <dc:Bounds x="1290" y="711" width="46" height="46" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_norm" bpmnElement="norm">
+        <dc:Bounds x="1460" y="548" width="225" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_send" bpmnElement="send">
+        <dc:Bounds x="1400" y="700" width="175" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_receive" bpmnElement="receive">
+        <dc:Bounds x="1685" y="700" width="205" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_join" bpmnElement="join">
+        <dc:Bounds x="1940" y="711" width="46" height="46" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_g2" bpmnElement="g2">
+        <dc:Bounds x="2035" y="711" width="46" height="46" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1968.0" y="659" width="180" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_admit" bpmnElement="admit">
+        <dc:Bounds x="2160" y="665" width="185" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_reject" bpmnElement="reject">
+        <dc:Bounds x="2160" y="805" width="185" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_end_ok" bpmnElement="end_ok">
+        <dc:Bounds x="2395" y="681" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2323.0" y="724" width="180" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DI_end_no" bpmnElement="end_no">
+        <dc:Bounds x="2395" y="821" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2323.0" y="864" width="180" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DI_F0" bpmnElement="F0">
+        <di:waypoint x="141" y="220" />
+        <di:waypoint x="165" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F1" bpmnElement="F1">
+        <di:waypoint x="333" y="220" />
+        <di:waypoint x="365" y="220" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F2" bpmnElement="F2">
+        <di:waypoint x="533" y="220" />
+        <di:waypoint x="613" y="220" />
+        <di:waypoint x="613" y="416" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F3" bpmnElement="F3">
+        <di:waypoint x="535" y="316" />
+        <di:waypoint x="563" y="316" />
+        <di:waypoint x="563" y="439" />
+        <di:waypoint x="590" y="439" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F4" bpmnElement="F4">
+        <di:waypoint x="636" y="439" />
+        <di:waypoint x="670" y="439" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F5" bpmnElement="F5">
+        <di:waypoint x="885" y="439" />
+        <di:waypoint x="935" y="439" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F6" bpmnElement="F6">
+        <di:waypoint x="958" y="462" />
+        <di:waypoint x="958" y="734" />
+        <di:waypoint x="880" y="734" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="945" y="540" width="70" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F7" bpmnElement="F7">
+        <di:waypoint x="690" y="734" />
+        <di:waypoint x="470" y="734" />
+        <di:waypoint x="470" y="350" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F8" bpmnElement="F8">
+        <di:waypoint x="368" y="368" />
+        <di:waypoint x="368" y="818" />
+        <di:waypoint x="257" y="818" />
+        <di:waypoint x="257" y="845" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F9" bpmnElement="F9">
+        <di:waypoint x="350" y="879" />
+        <di:waypoint x="410" y="879" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F10" bpmnElement="F10">
+        <di:waypoint x="981" y="439" />
+        <di:waypoint x="1157" y="439" />
+        <di:waypoint x="1157" y="700" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1025" y="416" width="70" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F11" bpmnElement="F11">
+        <di:waypoint x="1240" y="734" />
+        <di:waypoint x="1290" y="734" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F12" bpmnElement="F12">
+        <di:waypoint x="1313" y="711" />
+        <di:waypoint x="1313" y="582" />
+        <di:waypoint x="1460" y="582" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F13" bpmnElement="F13">
+        <di:waypoint x="1336" y="734" />
+        <di:waypoint x="1400" y="734" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F14" bpmnElement="F14">
+        <di:waypoint x="1575" y="734" />
+        <di:waypoint x="1685" y="734" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F15" bpmnElement="F15">
+        <di:waypoint x="1890" y="734" />
+        <di:waypoint x="1940" y="734" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F16" bpmnElement="F16">
+        <di:waypoint x="1685" y="582" />
+        <di:waypoint x="1963" y="582" />
+        <di:waypoint x="1963" y="711" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F17" bpmnElement="F17">
+        <di:waypoint x="1986" y="734" />
+        <di:waypoint x="2035" y="734" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F18" bpmnElement="F18">
+        <di:waypoint x="2081" y="734" />
+        <di:waypoint x="2115" y="734" />
+        <di:waypoint x="2115" y="699" />
+        <di:waypoint x="2160" y="699" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2100" y="710" width="70" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F19" bpmnElement="F19">
+        <di:waypoint x="2058" y="757" />
+        <di:waypoint x="2058" y="839" />
+        <di:waypoint x="2160" y="839" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2065" y="816" width="70" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F20" bpmnElement="F20">
+        <di:waypoint x="2345" y="699" />
+        <di:waypoint x="2395" y="699" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_F21" bpmnElement="F21">
+        <di:waypoint x="2345" y="839" />
+        <di:waypoint x="2395" y="839" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_M0" bpmnElement="M0">
+        <di:waypoint x="1425" y="700" />
+        <di:waypoint x="1425" y="110" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1390" y="125" width="70" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DI_M1" bpmnElement="M1">
+        <di:waypoint x="1787" y="110" />
+        <di:waypoint x="1787" y="700" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1752" y="125" width="70" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
