@@ -25,7 +25,7 @@ def main():
         try:
             if call('GET', '/health') == {'status': 'ok', 'db': 'ok'}:
                 break
-        except (URLError, TimeoutError):
+        except (URLError, TimeoutError, ConnectionError):
             pass
         time.sleep(2)
     else:
